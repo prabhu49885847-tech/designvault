@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Free Assets — DesignVault</title>
+<meta name="description" content="Search millions of free photos, vectors and illustrations from Unsplash, Pexels, and Pixabay.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav id="navbar">
+  <a href="index.html" class="logo">Design<span>Vault</span></a>
+  <div class="nav-center">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="search.html" class="nav-link active">Search Assets</a>
+    <a href="resources.html" class="nav-link">Resources</a>
+    <a href="compare.html" class="nav-link">Compare Sites</a>
+  </div>
+  <div class="nav-right">
+    <span class="nav-badge">100% Free</span>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="search.html">Search Assets</a>
+  <a href="resources.html">Resources</a>
+  <a href="compare.html">Compare Sites</a>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="section-label">Live Asset Search</div>
+    <h1 class="page-title">Search Free Assets</h1>
+    <p class="page-sub">Photos, vectors & illustrations from Unsplash, Pexels, and Pixabay. All legally free to download.</p>
+
+    <div class="search-box-main">
+      <input type="text" id="searchInput" placeholder="Search: nature, technology, abstract, office…" autofocus>
+      <button onclick="doSearch()">Search →</button>
+    </div>
+
+    <div class="filter-row">
+      <span class="filter-label">Quick picks:</span>
+      <span class="chip" onclick="setAndSearch('nature')">🌿 Nature</span>
+      <span class="chip" onclick="setAndSearch('technology')">💻 Technology</span>
+      <span class="chip" onclick="setAndSearch('architecture')">🏛️ Architecture</span>
+      <span class="chip" onclick="setAndSearch('business')">💼 Business</span>
+      <span class="chip" onclick="setAndSearch('abstract')">✨ Abstract</span>
+      <span class="chip" onclick="setAndSearch('food')">🍜 Food</span>
+      <span class="chip" onclick="setAndSearch('travel')">✈️ Travel</span>
+      <span class="chip" onclick="setAndSearch('people')">👥 People</span>
+    </div>
+
+    <div class="source-row">
+      <span class="filter-label">Sources:</span>
+      <button class="source-chip on" id="src-unsplash" onclick="toggleSrc('unsplash')">📷 Unsplash</button>
+      <button class="source-chip on" id="src-pexels" onclick="toggleSrc('pexels')">🌿 Pexels</button>
+      <button class="source-chip on" id="src-pixabay" onclick="toggleSrc('pixabay')">🎨 Pixabay</button>
+    </div>
+  </div>
+</section>
+
+<div class="results-area">
+  <div id="resultsInfo" class="results-info" style="display:none">
+    <span class="results-count" id="resultsCount"></span>
+  </div>
+  <div id="resultsGrid">
+    <div class="empty-state-big">
+      <div class="empty-icon-big">🔍</div>
+      <div class="empty-title">Start your search above</div>
+      <div class="empty-sub">Find free images from Unsplash, Pexels & Pixabay</div>
+      <div style="margin-top:2rem;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <span class="chip" style="cursor:pointer" onclick="setAndSearch('mountains')">mountains</span>
+        <span class="chip" style="cursor:pointer" onclick="setAndSearch('minimalist')">minimalist</span>
+        <span class="chip" style="cursor:pointer" onclick="setAndSearch('gradient background')">gradient</span>
+        <span class="chip" style="cursor:pointer" onclick="setAndSearch('workspace')">workspace</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="justify-content:center;gap:2rem">
+      <a href="index.html" class="footer-col" style="display:inline;color:var(--text3)">Home</a>
+      <a href="resources.html" class="footer-col" style="display:inline;color:var(--text3)">Resources</a>
+      <a href="compare.html" class="footer-col" style="display:inline;color:var(--text3)">Compare</a>
+      <span style="color:var(--text3)">© 2025 DesignVault</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+const sources = { unsplash: true, pexels: true, pixabay: true };
+
+/* Sample data pool — curated free images from official platforms */
+const POOL = {
+  nature: [
+    {id:1, name:'Forest Path',src:'Unsplash',url:'https://unsplash.com/s/photos/forest',img:'https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&q=70&auto=format'},
+    {id:2, name:'Mountain Lake',src:'Pexels',url:'https://www.pexels.com/search/mountain/',img:'https://images.pexels.com/photos/417173/pexels-photo-417173.jpeg?auto=compress&w=600'},
+    {id:3, name:'Tropical Jungle',src:'Pixabay',url:'https://pixabay.com/photos/search/jungle/',img:'https://cdn.pixabay.com/photo/2017/02/08/17/24/fantasy-2048945_640.jpg'},
+    {id:4, name:'Autumn Leaves',src:'Unsplash',url:'https://unsplash.com/s/photos/autumn',img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=70&auto=format'},
+    {id:5, name:'Ocean Sunset',src:'Pexels',url:'https://www.pexels.com/search/ocean/',img:'https://images.pexels.com/photos/1032650/pexels-photo-1032650.jpeg?auto=compress&w=600'},
+    {id:6, name:'Snowy Mountains',src:'Unsplash',url:'https://unsplash.com/s/photos/snow-mountains',img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=70&auto=format'},
+  ],
+  technology: [
+    {id:10,name:'Circuit Board',src:'Unsplash',url:'https://unsplash.com/s/photos/technology',img:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=70&auto=format'},
+    {id:11,name:'Coding Screen',src:'Unsplash',url:'https://unsplash.com/s/photos/coding',img:'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=70&auto=format'},
+    {id:12,name:'Data Visualization',src:'Pexels',url:'https://www.pexels.com/search/technology/',img:'https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&w=600'},
+    {id:13,name:'Server Room',src:'Unsplash',url:'https://unsplash.com/s/photos/server',img:'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&q=70&auto=format'},
+    {id:14,name:'AI Concept',src:'Pixabay',url:'https://pixabay.com/photos/search/artificial-intelligence/',img:'https://cdn.pixabay.com/photo/2017/09/08/18/20/cube-2728975_640.jpg'},
+  ],
+  architecture: [
+    {id:20,name:'Modern Building',src:'Unsplash',url:'https://unsplash.com/s/photos/architecture',img:'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=70&auto=format'},
+    {id:21,name:'Interior Design',src:'Pexels',url:'https://www.pexels.com/search/interior/',img:'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&w=600'},
+    {id:22,name:'Glass Tower',src:'Unsplash',url:'https://unsplash.com/s/photos/skyscraper',img:'https://images.unsplash.com/photo-1494522855154-9297ac14b55f?w=600&q=70&auto=format'},
+    {id:23,name:'Minimalist Room',src:'Pexels',url:'https://www.pexels.com/search/minimalist-room/',img:'https://images.pexels.com/photos/276724/pexels-photo-276724.jpeg?auto=compress&w=600'},
+  ],
+  business: [
+    {id:30,name:'Team Meeting',src:'Pexels',url:'https://www.pexels.com/search/meeting/',img:'https://images.pexels.com/photos/1181396/pexels-photo-1181396.jpeg?auto=compress&w=600'},
+    {id:31,name:'Office Desk',src:'Unsplash',url:'https://unsplash.com/s/photos/desk',img:'https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=70&auto=format'},
+    {id:32,name:'Handshake',src:'Pexels',url:'https://www.pexels.com/search/business/',img:'https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&w=600'},
+    {id:33,name:'Startup Workspace',src:'Unsplash',url:'https://unsplash.com/s/photos/startup',img:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=70&auto=format'},
+    {id:34,name:'Analytics Chart',src:'Pexels',url:'https://www.pexels.com/search/analytics/',img:'https://images.pexels.com/photos/590016/pexels-photo-590016.jpeg?auto=compress&w=600'},
+  ],
+  abstract: [
+    {id:40,name:'Colorful Swirl',src:'Unsplash',url:'https://unsplash.com/s/photos/abstract',img:'https://images.unsplash.com/photo-1557682250-33bd709cbe85?w=600&q=70&auto=format'},
+    {id:41,name:'Geometric Shapes',src:'Pexels',url:'https://www.pexels.com/search/abstract/',img:'https://images.pexels.com/photos/3109807/pexels-photo-3109807.jpeg?auto=compress&w=600'},
+    {id:42,name:'Dark Gradient',src:'Unsplash',url:'https://unsplash.com/s/photos/dark-abstract',img:'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=600&q=70&auto=format'},
+    {id:43,name:'Neon Lines',src:'Pixabay',url:'https://pixabay.com/photos/search/neon/',img:'https://cdn.pixabay.com/photo/2017/11/24/10/43/flame-2974649_640.jpg'},
+    {id:44,name:'Fluid Art',src:'Unsplash',url:'https://unsplash.com/s/photos/fluid-art',img:'https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=600&q=70&auto=format'},
+  ],
+  food: [
+    {id:50,name:'Coffee & Laptop',src:'Unsplash',url:'https://unsplash.com/s/photos/coffee',img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=70&auto=format'},
+    {id:51,name:'Fresh Vegetables',src:'Pexels',url:'https://www.pexels.com/search/vegetables/',img:'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&w=600'},
+    {id:52,name:'Sushi Plate',src:'Unsplash',url:'https://unsplash.com/s/photos/sushi',img:'https://images.unsplash.com/photo-1562802378-063ec186a863?w=600&q=70&auto=format'},
+    {id:53,name:'Breakfast Spread',src:'Pexels',url:'https://www.pexels.com/search/breakfast/',img:'https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?auto=compress&w=600'},
+  ],
+  travel: [
+    {id:60,name:'Paris Streets',src:'Unsplash',url:'https://unsplash.com/s/photos/paris',img:'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=70&auto=format'},
+    {id:61,name:'Tokyo Neon',src:'Pexels',url:'https://www.pexels.com/search/tokyo/',img:'https://images.pexels.com/photos/2614818/pexels-photo-2614818.jpeg?auto=compress&w=600'},
+    {id:62,name:'Santorini View',src:'Unsplash',url:'https://unsplash.com/s/photos/santorini',img:'https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=600&q=70&auto=format'},
+    {id:63,name:'Airport Terminal',src:'Pixabay',url:'https://pixabay.com/photos/search/airport/',img:'https://cdn.pixabay.com/photo/2017/07/27/12/42/airport-2545270_640.jpg'},
+  ],
+  people: [
+    {id:70,name:'Portrait',src:'Unsplash',url:'https://unsplash.com/s/photos/portrait',img:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&q=70&auto=format'},
+    {id:71,name:'Yoga Practice',src:'Pexels',url:'https://www.pexels.com/search/yoga/',img:'https://images.pexels.com/photos/1851164/pexels-photo-1851164.jpeg?auto=compress&w=600'},
+    {id:72,name:'Friends Laughing',src:'Unsplash',url:'https://unsplash.com/s/photos/friends',img:'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=70&auto=format'},
+    {id:73,name:'Working From Home',src:'Pexels',url:'https://www.pexels.com/search/work-from-home/',img:'https://images.pexels.com/photos/3759083/pexels-photo-3759083.jpeg?auto=compress&w=600'},
+  ],
+  mountains: [
+    {id:80,name:'Rocky Peak',src:'Unsplash',url:'https://unsplash.com/s/photos/mountain',img:'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=70&auto=format'},
+    {id:81,name:'Misty Valley',src:'Pexels',url:'https://www.pexels.com/search/mountains/',img:'https://images.pexels.com/photos/1366909/pexels-photo-1366909.jpeg?auto=compress&w=600'},
+    {id:82,name:'Alpine Snow',src:'Unsplash',url:'https://unsplash.com/s/photos/alpine',img:'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?w=600&q=70&auto=format'},
+  ],
+  minimalist: [
+    {id:90,name:'White Desk',src:'Unsplash',url:'https://unsplash.com/s/photos/minimalist',img:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=70&auto=format'},
+    {id:91,name:'Clean Shapes',src:'Pexels',url:'https://www.pexels.com/search/minimalist/',img:'https://images.pexels.com/photos/3184419/pexels-photo-3184419.jpeg?auto=compress&w=600'},
+  ],
+  workspace: [
+    {id:100,name:'Dual Monitor',src:'Unsplash',url:'https://unsplash.com/s/photos/workspace',img:'https://images.unsplash.com/photo-1547082299-de196ea013d6?w=600&q=70&auto=format'},
+    {id:101,name:'Creative Studio',src:'Pexels',url:'https://www.pexels.com/search/studio/',img:'https://images.pexels.com/photos/1181424/pexels-photo-1181424.jpeg?auto=compress&w=600'},
+  ],
+};
+
+function toggleSrc(s) {
+  sources[s] = !sources[s];
+  document.getElementById('src-' + s).classList.toggle('on', sources[s]);
+}
+
+function setAndSearch(q) {
+  document.getElementById('searchInput').value = q;
+  doSearch();
+}
+
+function getSearchUrl(item) {
+  return item.url;
+}
+
+function doSearch() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const grid = document.getElementById('resultsGrid');
+  const info = document.getElementById('resultsInfo');
+
+  if (!q) {
+    grid.innerHTML = `<div class="empty-state-big"><div class="empty-icon-big">🔍</div><div class="empty-title">Type something to search</div></div>`;
+    info.style.display = 'none';
+    return;
+  }
+
+  grid.innerHTML = `<div style="text-align:center;padding:3rem"><div class="loading-ring"></div><div style="color:var(--text3);font-size:0.85rem;margin-top:0.5rem">Searching free assets…</div></div>`;
+
+  setTimeout(() => {
+    let results = [];
+    for (const [key, items] of Object.entries(POOL)) {
+      if (key.includes(q) || q.includes(key) || q.split(' ').some(w => key.includes(w) || items[0]?.name.toLowerCase().includes(w))) {
+        results = [...results, ...items];
+      }
+    }
+
+    // fallback: show external search links
+    if (!results.length) {
+      results = [
+        {id:'e1',name:`"${q}" on Unsplash`,src:'Unsplash',url:`https://unsplash.com/s/photos/${encodeURIComponent(q)}`,img:null},
+        {id:'e2',name:`"${q}" on Pexels`,src:'Pexels',url:`https://www.pexels.com/search/${encodeURIComponent(q)}/`,img:null},
+        {id:'e3',name:`"${q}" on Pixabay`,src:'Pixabay',url:`https://pixabay.com/photos/search/${encodeURIComponent(q)}/`,img:null},
+        {id:'e4',name:`"${q}" on unDraw`,src:'unDraw',url:`https://undraw.co/illustrations`,img:null},
+        {id:'e5',name:`"${q}" on SVGRepo`,src:'SVGRepo',url:`https://www.svgrepo.com/search?query=${encodeURIComponent(q)}`,img:null},
+      ];
+    }
+
+    const active = Object.entries(sources).filter(([,v])=>v).map(([k])=>k.toLowerCase());
+    const filtered = results.filter(r => active.some(s => r.src.toLowerCase().includes(s)) || r.src === 'unDraw' || r.src === 'SVGRepo');
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="empty-state-big"><div class="empty-icon-big">😶</div><div class="empty-title">No sources selected</div><div class="empty-sub">Enable at least one source above</div></div>`;
+      info.style.display = 'none';
+      return;
+    }
+
+    info.style.display = 'flex';
+    document.getElementById('resultsCount').textContent = `${filtered.length} free assets found for "${q}"`;
+
+    grid.innerHTML = `<div class="img-grid">${filtered.map(r => `
+      <div class="img-grid-item">
+        ${r.img
+          ? `<img src="${r.img}" alt="${r.name}" loading="lazy">`
+          : `<div style="aspect-ratio:4/3;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:var(--text3)">🖼️</div>`
+        }
+        <div class="img-overlay">
+          <div class="img-name">${r.name}</div>
+          <div class="img-source">via ${r.src} · Free License</div>
+          <div class="img-btns">
+            <a href="${r.url}" target="_blank" rel="noopener" class="img-dl-btn">⬇ Download Free</a>
+            <a href="${r.url}" target="_blank" rel="noopener" class="img-dl-btn outline">View →</a>
+          </div>
+        </div>
+      </div>
+    `).join('')}</div>`;
+
+    // update URL
+    const url = new URL(window.location);
+    url.searchParams.set('q', q);
+    history.pushState({}, '', url);
+  }, 600);
+}
+
+// read URL param on load
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const q = params.get('q');
+  if (q) { document.getElementById('searchInput').value = q; doSearch(); }
+});
+
+document.getElementById('searchInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doSearch();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Design Resources — DesignVault</title>
+<meta name="description" content="Browse 12+ curated sources of free design assets — vectors, photos, icons, mockups, fonts and more.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav id="navbar">
+  <a href="index.html" class="logo">Design<span>Vault</span></a>
+  <div class="nav-center">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="search.html" class="nav-link">Search Assets</a>
+    <a href="resources.html" class="nav-link active">Resources</a>
+    <a href="compare.html" class="nav-link">Compare Sites</a>
+  </div>
+  <div class="nav-right">
+    <span class="nav-badge">100% Free</span>
+    <a href="search.html" class="btn-nav">Search Assets →</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="search.html">Search Assets</a>
+  <a href="resources.html">Resources</a>
+  <a href="compare.html">Compare Sites</a>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="section-label">Curated Collection</div>
+    <h1 class="page-title">Free Design Resources</h1>
+    <p class="page-sub">Hand-picked from the best free platforms. Every source verified for quality and licensing.</p>
+    <div class="filter-row" style="margin-top:1.5rem">
+      <span class="filter-label">Filter:</span>
+      <span class="chip active" onclick="filterRes('all',this)">All</span>
+      <span class="chip" onclick="filterRes('photo',this)">📷 Photos</span>
+      <span class="chip" onclick="filterRes('vector',this)">🎨 Vectors</span>
+      <span class="chip" onclick="filterRes('icon',this)">⬡ Icons</span>
+      <span class="chip" onclick="filterRes('mock',this)">📱 Mockups</span>
+      <span class="chip" onclick="filterRes('ui',this)">🖥️ UI Kits</span>
+      <span class="chip" onclick="filterRes('font',this)">🔤 Fonts</span>
+    </div>
+  </div>
+</section>
+
+<div class="container" style="padding-bottom:80px;position:relative;z-index:1">
+  <div class="resources-full-grid" id="resGrid">
+
+    <a class="res-card" href="https://unsplash.com" target="_blank" data-cat="photo">
+      <div class="res-thumb" style="background:linear-gradient(135deg,#0f1923,#1d3a52)">📷</div>
+      <div class="res-body">
+        <div class="res-tags"><span class="tag t-free">FREE</span><span class="tag t-photo">Photos</span></div>
+        <div class="res-name">Unsplash</div>
+        <div class="res-desc">Over 3 million stunning free high-resolution photos from talented creators worldwide. No attribution required. Commercial use fully allowed. API available.</div>
+        <div class="res-meta">
+          <span class="res-rating">★★★★★ 4.9</span>
+          <span class="res-license">Unsplash License</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="res-card" href="https://www.pexels.com" target="_blank" data-cat="photo">
+      <div class="res-thumb" style="background:linear-gradient(135deg,#0d1a0d,#1a4a2a)">🌿</div>
+      <div class="res-body">
+        <div class="res-tags"><span class="tag t-free">FREE</span><span class="tag t-photo">Photos</span><span class="tag t-photo">Video</span></div>
+        <div class="res-name">Pexels</div>
+        <div class="res-desc">Huge library of free stock photos and 4K videos. CC0 license means no sign-up required, no attribution needed. Updated daily with new content.</div>
+        <div class="res-meta">
+          <span class="res-rating">★★★★★ 4.8</span>
+          <span class="res-license">CC0 / Pexels</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="res-card" href="https://pixabay.com" target="_blank" data-cat="photo vector">
+      <div class="res-thumb" style="background:linear-gradient(135deg,#001a1a,#003344)">🌊</div>
+      <div class="res-body">
+        <div class="res-tags"><span class="tag t-free">FREE</span><span class="tag t-photo">Photos</span><span class="tag t-vector">Vectors</span></div>
+        <div class="res-name">Pixabay</div>
+        <div class="res-desc">2.9 million free images, videos, illustrations, vectors and music. Pixabay License allows commercial use with no attribution. Broad content variety.</div>
+        <div class="res-meta">
+          <span class="res-rating">★★★★☆ 4.4</span>
+          <span class="res-license">Pixabay License</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="res-card" href="https://undraw.co/illustrations" target="_blank" data-cat="vector">
+      <div class="res-thumb" style="background:linear-gradient(135deg,#1a1533,#3a2a7a)">🎭</div>
+      <div class="res-body">
+        <div class="res-tags"><span class="tag t-free">FREE</span><span class="tag t-vector">SVG</span><span class="tag t-vector">Illustrations</span></div>
+        <div class="res-name">unDraw</div>
+        <div class="res-desc">Beautiful open-source SVG illustrations for any project. Pick your brand color and download matching illustrations instantly. MIT licensed.</div>
+        <div class="res-meta">
+          <span class="res-rating">★★★★★ 4.9</span>
+          <span class="res-license">MIT / Open</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="res-card" href="https://www.freepik.com/free-photos-vectors/free" target="_blank" data-cat="vector photo">
+      <div class="res-thumb" style="background:linear-gradient(135deg,#1a0533,#3a1080)">🎨</div>
+      <div class="res-body">
+        <div class="res-tags"><span class="tag t-free">FREE</span><span class="tag t-vector">Vectors</span><span class="tag t-photo">Photos</span></div>
+        <div class="res-name">Freepik Free Tier</div>
+        <div class="res-desc">Millions of free vectors, PSDs, photos, and icons. New free resources added daily. Premium content also available. Attribution required for free use.</div>
+        <div class="res-meta">
+          <span class="res-rating">★★★★☆ 4.2</span>
+          <span class="res-license">Freepik License</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="res-card" href="https://www.svgrepo.com" target="_blank" data-cat="icon vector">
+      <div class="res-thumb" style="background:linear-gradient(135deg,#001533,#003399)">⬡</div>
+      <div class="res-body">
+        <div class="res-tags"><span class="tag t-free">FREE</span><span class="tag t-icon">Icons</span><span class="tag t-vector">SVG</span></div>
+        <div class="res-name">SVGRepo</div>
+        <div class="res-desc">500,000+ open-licensed SVG vectors and icons. Edit colors online, copy as code, or download SVG/PNG. Multiple license types including CC0.</div>
+        <div class="res-meta">
+          <span class="res-rating">★★★★☆ 4.5</span>
+          <span class="res-license">Mixed (CC0+)</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="res-card" href="https://iconify.design" target="_blank" data-cat="icon">
+      <div class="res-thumb" style="background:linear-gradient(135deg,#0a1a30,#1a3a6a)">✦</div>
+      <div class="res-body">
+        <div class="res-tags"><span class="tag t-free">FREE</span><span class="tag t-icon">Icons</span></div>
+        <div class="res-name">Iconify</div>
+        <div class="res-desc">150,000+ open-source icons from 100+ icon sets — all in one place. Use via CDN, npm, Figma plugin, or direct download. MIT/Apache licensed.</div>
+        <div class="res-meta">
+          <span class="res-rating">★★★★★ 4.8</span>
+          <span class="res-license">MIT / Apache</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="res-card" href="https://www.figma.com/community" target="_blank" data-cat="ui mock">
+      <div class="res-thumb" style="background:linear-gradient(135deg,#1a0a0a,#4a1a2a)">🎪</div>
+      <div class="res-body">
+        <div class="res-tags"><span class="tag t-free">FREE</span><span class="tag t-mock">UI Kits</span><span class="tag t-icon">Templates</span></div>
+        <div class="res-name">Figma Community</div>
+        <div class="res-desc">Thousands of free UI kits, design systems, icon sets, wireframe kits, and templates. Directly duplicatable in Figma. Community-contributed, officially curated.</div>
+        <div class="res-meta">
+          <span class="res-rating">★★★★★ 4.9</span>
+          <span class="res-license">CC 4.0 / Custom</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="res-card" href="https://www.ls.graphics/free-mockups" target="_blank" data-cat="mock">
+      <div class="res-thumb" style="background:linear-gradient(135deg,#1a0a1a,#3d1a3d)">📱</div>
+      <div class="res-body">
+        <div class="res-tags"><span class="tag t-free">FREE</span><span class="tag t-mock">Mockups</span></div>
+        <div class="res-name">LS Graphics Mockups</div>
+        <div class="res-desc">Premium-quality free PSD and Figma mockups. Device frames, branding scenes, product packaging. Updated frequently with new free releases.</div>
+        <div class="res-meta">
+          <span class="res-rating">★★★★★ 4.7</span>
+          <span class="res-license">Free to Use</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="res-card" href="https://fonts.google.com" target="_blank" data-cat="font">
+      <div class="res-thumb" style="background:linear-gradient(135deg,#0d1a1a,#1a4040)">🔤</div>
+      <div class="res-body">
+        <div class="res-tags"><span class="tag t-free">FREE</span><span class="tag t-icon">Fonts</span></div>
+        <div class="res-name">Google Fonts</div>
+        <div class="res-desc">1,500+ free open-source fonts optimized for the web. Download as TTF/OTF or use via CDN link. SIL Open Font License — use in any project.</div>
+        <div class="res-meta">
+          <span class="res-rating">★★★★★ 5.0</span>
+          <span class="res-license">SIL Open Font</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="res-card" href="https://www.fontshare.com" target="_blank" data-cat="font">
+      <div class="res-thumb" style="background:linear-gradient(135deg,#1a1200,#4d3600)">✒️</div>
+      <div class="res-body">
+        <div class="res-tags"><span class="tag t-free">FREE</span><span class="tag t-icon">Fonts</span></div>
+        <div class="res-name">Fontshare</div>
+        <div class="res-desc">High-quality, professionally crafted fonts completely free for personal and commercial use. Curated by Indian Type Foundry. No attribution required.</div>
+        <div class="res-meta">
+          <span class="res-rating">★★★★★ 4.8</span>
+          <span class="res-license">Free Commercial</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="res-card" href="https://blush.design" target="_blank" data-cat="vector">
+      <div class="res-thumb" style="background:linear-gradient(135deg,#1a0010,#4d0030)">🌸</div>
+      <div class="res-body">
+        <div class="res-tags"><span class="tag t-free">FREE</span><span class="tag t-vector">Illustrations</span></div>
+        <div class="res-name">Blush Design</div>
+        <div class="res-desc">Free and premium illustration collections with a Figma & Sketch plugin. Mix and match characters, mix styles, customize colors. Diverse and inclusive artwork.</div>
+        <div class="res-meta">
+          <span class="res-rating">★★★★☆ 4.3</span>
+          <span class="res-license">Blush License</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="justify-content:center;gap:2rem">
+      <a href="index.html" style="color:var(--text3);text-decoration:none">Home</a>
+      <a href="search.html" style="color:var(--text3);text-decoration:none">Search</a>
+      <a href="compare.html" style="color:var(--text3);text-decoration:none">Compare</a>
+      <span style="color:var(--text3)">© 2025 DesignVault</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function filterRes(cat, el) {
+  document.querySelectorAll('.filter-row .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.res-card').forEach(card => {
+    const c = card.dataset.cat || '';
+    card.style.display = (cat === 'all' || c.includes(cat)) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

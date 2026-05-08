@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compare Free Design Sites — DesignVault</title>
+<meta name="description" content="Compare the best free design resource platforms — licenses, attribution requirements, asset types and more.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav id="navbar">
+  <a href="index.html" class="logo">Design<span>Vault</span></a>
+  <div class="nav-center">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="search.html" class="nav-link">Search Assets</a>
+    <a href="resources.html" class="nav-link">Resources</a>
+    <a href="compare.html" class="nav-link active">Compare Sites</a>
+  </div>
+  <div class="nav-right">
+    <span class="nav-badge">100% Free</span>
+    <a href="search.html" class="btn-nav">Search Assets →</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="search.html">Search Assets</a>
+  <a href="resources.html">Resources</a>
+  <a href="compare.html">Compare Sites</a>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="section-label">Platform Comparison</div>
+    <h1 class="page-title">Compare Free Design Sites</h1>
+    <p class="page-sub">Find the right platform for your needs — licenses, asset types, attribution requirements compared side by side.</p>
+  </div>
+</section>
+
+<div class="container" style="position:relative;z-index:1;padding-bottom:80px">
+
+  <!-- SUMMARY CARDS -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:3rem">
+    <div style="background:var(--bg3);border:1px solid rgba(54,216,156,0.2);border-radius:16px;padding:1.25rem;text-align:center">
+      <div style="font-size:1.8rem;margin-bottom:0.5rem">📷</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:4px">Best for Photos</div>
+      <div style="color:var(--green);font-weight:600;font-size:0.9rem">Unsplash + Pexels</div>
+      <div style="color:var(--text3);font-size:0.75rem;margin-top:4px">No attribution. Commercial OK.</div>
+    </div>
+    <div style="background:var(--bg3);border:1px solid rgba(124,106,247,0.2);border-radius:16px;padding:1.25rem;text-align:center">
+      <div style="font-size:1.8rem;margin-bottom:0.5rem">🎨</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:4px">Best for Vectors</div>
+      <div style="color:var(--accent2);font-weight:600;font-size:0.9rem">unDraw + Pixabay</div>
+      <div style="color:var(--text3);font-size:0.75rem;margin-top:4px">MIT & Pixabay license.</div>
+    </div>
+    <div style="background:var(--bg3);border:1px solid rgba(76,212,192,0.2);border-radius:16px;padding:1.25rem;text-align:center">
+      <div style="font-size:1.8rem;margin-bottom:0.5rem">⬡</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:4px">Best for Icons</div>
+      <div style="color:var(--teal);font-weight:600;font-size:0.9rem">Iconify</div>
+      <div style="color:var(--text3);font-size:0.75rem;margin-top:4px">150K+ from 100+ icon sets.</div>
+    </div>
+    <div style="background:var(--bg3);border:1px solid rgba(240,107,171,0.2);border-radius:16px;padding:1.25rem;text-align:center">
+      <div style="font-size:1.8rem;margin-bottom:0.5rem">🖥️</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:4px">Best for UI Kits</div>
+      <div style="color:var(--pink);font-weight:600;font-size:0.9rem">Figma Community</div>
+      <div style="color:var(--text3);font-size:0.75rem;margin-top:4px">Directly in Figma.</div>
+    </div>
+  </div>
+
+  <!-- MAIN TABLE -->
+  <div class="section-label" style="margin-bottom:1rem">Full Comparison</div>
+  <div class="compare-table-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Asset Types</th>
+          <th>License</th>
+          <th>Attribution</th>
+          <th>Commercial</th>
+          <th>API</th>
+          <th>Sign-up</th>
+          <th>Rating</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="site-name-cell"><span>📷</span> Unsplash</div></td>
+          <td>Photos</td>
+          <td>Unsplash License</td>
+          <td><span class="pill pill-yes">Not Required</span></td>
+          <td><span class="pill pill-yes">✓ Yes</span></td>
+          <td><span class="pill pill-yes">✓ Free</span></td>
+          <td><span class="pill pill-yes">Optional</span></td>
+          <td class="star-col">★★★★★</td>
+          <td><a href="https://unsplash.com" target="_blank" style="color:var(--accent2);text-decoration:none;font-size:0.8rem;white-space:nowrap">Visit →</a></td>
+        </tr>
+        <tr>
+          <td><div class="site-name-cell"><span>🌿</span> Pexels</div></td>
+          <td>Photos, 4K Video</td>
+          <td>Pexels License</td>
+          <td><span class="pill pill-yes">Not Required</span></td>
+          <td><span class="pill pill-yes">✓ Yes</span></td>
+          <td><span class="pill pill-yes">✓ Free</span></td>
+          <td><span class="pill pill-yes">Optional</span></td>
+          <td class="star-col">★★★★★</td>
+          <td><a href="https://www.pexels.com" target="_blank" style="color:var(--accent2);text-decoration:none;font-size:0.8rem;white-space:nowrap">Visit →</a></td>
+        </tr>
+        <tr>
+          <td><div class="site-name-cell"><span>🌊</span> Pixabay</div></td>
+          <td>Photos, Vectors, Video, Music</td>
+          <td>Pixabay License</td>
+          <td><span class="pill pill-yes">Not Required</span></td>
+          <td><span class="pill pill-yes">✓ Yes</span></td>
+          <td><span class="pill pill-yes">✓ Free</span></td>
+          <td><span class="pill pill-yes">Optional</span></td>
+          <td class="star-col">★★★★☆</td>
+          <td><a href="https://pixabay.com" target="_blank" style="color:var(--accent2);text-decoration:none;font-size:0.8rem;white-space:nowrap">Visit →</a></td>
+        </tr>
+        <tr>
+          <td><div class="site-name-cell"><span>🎭</span> unDraw</div></td>
+          <td>SVG Illustrations</td>
+          <td>MIT / Open</td>
+          <td><span class="pill pill-yes">Not Required</span></td>
+          <td><span class="pill pill-yes">✓ Yes</span></td>
+          <td><span class="pill pill-no">✗ No</span></td>
+          <td><span class="pill pill-yes">Not Required</span></td>
+          <td class="star-col">★★★★★</td>
+          <td><a href="https://undraw.co" target="_blank" style="color:var(--accent2);text-decoration:none;font-size:0.8rem;white-space:nowrap">Visit →</a></td>
+        </tr>
+        <tr>
+          <td><div class="site-name-cell"><span>🎨</span> Freepik Free</div></td>
+          <td>Vectors, Photos, PSD, Icons</td>
+          <td>Freepik License</td>
+          <td><span class="pill pill-partial">Required</span></td>
+          <td><span class="pill pill-partial">With Attribution</span></td>
+          <td><span class="pill pill-no">✗ No</span></td>
+          <td><span class="pill pill-partial">Required</span></td>
+          <td class="star-col">★★★★☆</td>
+          <td><a href="https://www.freepik.com" target="_blank" style="color:var(--accent2);text-decoration:none;font-size:0.8rem;white-space:nowrap">Visit →</a></td>
+        </tr>
+        <tr>
+          <td><div class="site-name-cell"><span>⬡</span> SVGRepo</div></td>
+          <td>SVG Icons, Vectors</td>
+          <td>Mixed (CC0 + others)</td>
+          <td><span class="pill pill-partial">Varies</span></td>
+          <td><span class="pill pill-partial">Varies</span></td>
+          <td><span class="pill pill-no">✗ No</span></td>
+          <td><span class="pill pill-yes">Not Required</span></td>
+          <td class="star-col">★★★★☆</td>
+          <td><a href="https://www.svgrepo.com" target="_blank" style="color:var(--accent2);text-decoration:none;font-size:0.8rem;white-space:nowrap">Visit →</a></td>
+        </tr>
+        <tr>
+          <td><div class="site-name-cell"><span>✦</span> Iconify</div></td>
+          <td>Icons (150K+)</td>
+          <td>MIT / Apache 2.0</td>
+          <td><span class="pill pill-yes">Not Required</span></td>
+          <td><span class="pill pill-yes">✓ Yes</span></td>
+          <td><span class="pill pill-yes">✓ Free</span></td>
+          <td><span class="pill pill-yes">Not Required</span></td>
+          <td class="star-col">★★★★★</td>
+          <td><a href="https://iconify.design" target="_blank" style="color:var(--accent2);text-decoration:none;font-size:0.8rem;white-space:nowrap">Visit →</a></td>
+        </tr>
+        <tr>
+          <td><div class="site-name-cell"><span>🎪</span> Figma Community</div></td>
+          <td>UI Kits, Templates, Systems</td>
+          <td>CC 4.0 / Custom</td>
+          <td><span class="pill pill-partial">Varies</span></td>
+          <td><span class="pill pill-partial">Varies</span></td>
+          <td><span class="pill pill-no">✗ No</span></td>
+          <td><span class="pill pill-partial">Required</span></td>
+          <td class="star-col">★★★★★</td>
+          <td><a href="https://figma.com/community" target="_blank" style="color:var(--accent2);text-decoration:none;font-size:0.8rem;white-space:nowrap">Visit →</a></td>
+        </tr>
+        <tr>
+          <td><div class="site-name-cell"><span>🔤</span> Google Fonts</div></td>
+          <td>Fonts (1,500+)</td>
+          <td>SIL Open Font</td>
+          <td><span class="pill pill-yes">Not Required</span></td>
+          <td><span class="pill pill-yes">✓ Yes</span></td>
+          <td><span class="pill pill-yes">✓ Free</span></td>
+          <td><span class="pill pill-yes">Not Required</span></td>
+          <td class="star-col">★★★★★</td>
+          <td><a href="https://fonts.google.com" target="_blank" style="color:var(--accent2);text-decoration:none;font-size:0.8rem;white-space:nowrap">Visit →</a></td>
+        </tr>
+        <tr>
+          <td><div class="site-name-cell"><span>✒️</span> Fontshare</div></td>
+          <td>Fonts (quality curated)</td>
+          <td>Free Commercial</td>
+          <td><span class="pill pill-yes">Not Required</span></td>
+          <td><span class="pill pill-yes">✓ Yes</span></td>
+          <td><span class="pill pill-no">✗ No</span></td>
+          <td><span class="pill pill-yes">Not Required</span></td>
+          <td class="star-col">★★★★★</td>
+          <td><a href="https://www.fontshare.com" target="_blank" style="color:var(--accent2);text-decoration:none;font-size:0.8rem;white-space:nowrap">Visit →</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- LEGEND -->
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;font-size:0.78rem;color:var(--text3)">
+    <span><span class="pill pill-yes">Green</span> = Fully allowed, no restrictions</span>
+    <span><span class="pill pill-partial">Amber</span> = Allowed with conditions</span>
+    <span><span class="pill pill-no">Red</span> = Not available / not applicable</span>
+  </div>
+
+  <!-- NOTICE -->
+  <div style="margin-top:3rem;background:var(--bg3);border:1px solid rgba(124,106,247,0.15);border-radius:16px;padding:1.5rem 2rem">
+    <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:600;margin-bottom:0.75rem;color:var(--accent2)">📌 About Freepik Premium</div>
+    <p style="font-size:0.85rem;color:var(--text2);line-height:1.75">
+      Freepik's <strong style="color:var(--text)">free tier</strong> offers millions of assets at no cost — but these require attribution (linking back to Freepik). The premium subscription removes attribution requirements and unlocks additional content.<br><br>
+      DesignVault only links to Freepik's <strong style="color:var(--text)">officially free</strong> resources. We do not help bypass their paywall — doing so would be illegal and harm the creators who depend on that income. If you need premium Freepik assets frequently, consider subscribing to support the platform and creators.
+    </p>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="justify-content:center;gap:2rem">
+      <a href="index.html" style="color:var(--text3);text-decoration:none">Home</a>
+      <a href="search.html" style="color:var(--text3);text-decoration:none">Search</a>
+      <a href="resources.html" style="color:var(--text3);text-decoration:none">Resources</a>
+      <span style="color:var(--text3)">© 2025 DesignVault</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
